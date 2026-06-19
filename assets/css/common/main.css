@@ -44,6 +44,7 @@
 
 .social-icons a[title="Affiliation"] {
     position: relative;
+    color: #1E274B;
 }
 
 .social-icons a[title="Affiliation"]::before {
@@ -70,6 +71,10 @@
 }
 
 .social-icons a:hover {
+    color: var(--darkcolor);
+}
+
+.social-icons a[title="Affiliation"]:hover {
     color: var(--darkcolor);
 }
 
