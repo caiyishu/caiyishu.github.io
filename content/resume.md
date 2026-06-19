@@ -1,9 +1,9 @@
 <div class="resume-contact-header">
   <div class="resume-contact-name">Yishu Cai <span lang="zh-Hant" class="han-name">蔡益書</span></div>
-  <div class="resume-contact-email">
+  <a class="resume-contact-email" href="mailto:contact@caiyishu.ink" aria-label="Email contact@caiyishu.ink">
     <span class="resume-contact-label">Email:</span>
-    <a href="mailto:contact@caiyishu.ink">contact@caiyishu.ink</a>
-  </div>
+    <span class="resume-contact-address">contact@caiyishu.ink</span>
+  </a>
 </div>
 
 <p align="center" class="resume-table-separator" style="font-size:1.5em;">◈──§──◈</p>

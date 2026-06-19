@@ -482,10 +482,11 @@ a[href^="#fn:"]:hover, a[href^="#fnref:"]:hover {
     font-size: 1.05rem;
     line-height: 1.4;
     color: #1E274B;
+    box-shadow: none;
 }
 
-.post-content .resume-contact-email a {
-    color: #1E274B;
+.post-content .resume-contact-email:hover {
+    color: #C27617;
     box-shadow: none;
 }
 
