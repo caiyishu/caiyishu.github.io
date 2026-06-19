@@ -104,7 +104,7 @@ params:
         # - name: Bluesky
         #   url: https://bsky.app/profile/pmichaillat.bsky.social
         - name: affiliation
-          url: https://www.bschool.cuhk.edu.hk/
+          url: https://www.cuhk.edu.cn/en
 
     assets:
         disableScrollBarStyle: true
