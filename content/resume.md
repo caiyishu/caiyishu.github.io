@@ -1,4 +1,10 @@
-<img src="/img/resume-header-full.png" alt="Yishu Cai resume header" class="resume-header-image" />
+<div class="resume-contact-header">
+  <div class="resume-contact-name">Yishu Cai <span lang="zh-Hant" class="han-name">蔡益書</span></div>
+  <div class="resume-contact-email">
+    <span class="resume-contact-label">Email:</span>
+    <a href="mailto:contact@caiyishu.ink">contact@caiyishu.ink</a>
+  </div>
+</div>
 
 <p align="center" class="resume-table-separator" style="font-size:1.5em;">◈──§──◈</p>
 

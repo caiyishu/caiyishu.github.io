@@ -461,6 +461,39 @@ a[href^="#fn:"]:hover, a[href^="#fnref:"]:hover {
     margin: 0 auto 18px;
 }
 
+.post-content .resume-contact-header {
+    margin: 10px auto 30px;
+    text-align: center;
+    color: var(--darkcolor);
+}
+
+.post-content .resume-contact-name {
+    font-size: 1.8rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.post-content .resume-contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #1E274B;
+}
+
+.post-content .resume-contact-email a {
+    color: #1E274B;
+    box-shadow: none;
+}
+
+.post-content .resume-contact-label {
+    font-size: 1rem;
+    line-height: 1;
+}
+
 .post-content .resume-table-separator {
     margin-bottom: 0;
 }

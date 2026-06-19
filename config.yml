@@ -82,7 +82,7 @@ params:
         # - name: CV
         #   url: cv.pdf
         - name: Email
-          url: mailto:yishu.cai@link.cuhk.edu.hk
+          url: mailto:contact@caiyishu.ink
         # - name: researchgate
         #   url: https://www.researchgate.net/profile/Yishu-Cai 
         - name: Google Scholar
