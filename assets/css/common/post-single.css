@@ -215,7 +215,7 @@
 .post-content code {
     margin: auto 4px;
     padding: 4px 6px;
-    font-family: 'Consolas Web', Consolas, "Courier New", monospace;
+    font-family: 'Site Mono', Consolas, "Courier New", monospace;
     font-size: 0.78em;
     line-height: var(--lineheight);
     background: var(--code-bg);
@@ -226,7 +226,7 @@
     display: grid;
     margin: auto 0;
     padding: 10px;
-    font-family: 'Consolas Web', Consolas, "Courier New", monospace;
+    font-family: 'Site Mono', Consolas, "Courier New", monospace;
     color: var(--secondary);
     border-radius: var(--radius);
     overflow-x: auto;
