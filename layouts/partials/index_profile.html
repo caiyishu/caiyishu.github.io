@@ -34,7 +34,8 @@
         {{- end }}
         <h1>{{ .title | default site.Title | markdownify }}</h1>
         <span>{{ .subtitle | markdownify }}</span>
-        <audio id="name-audio" preload="none" src="{{ "audio/yishu-cai.mp3" | relURL }}"></audio>
+        {{- $audio := resources.Get "audio/yishu-cai.mp3" | fingerprint "sha256" }}
+        <audio id="name-audio" preload="none" src="{{ $audio.RelPermalink }}"></audio>
         <script>
             (() => {
                 const button = document.querySelector(".profile .name-pronunciation");
