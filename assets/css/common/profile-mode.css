@@ -28,6 +28,10 @@
     display: block;
 }
 
+.profile-subtitle-paragraph a:has(> em):is(:hover, :active, :focus-visible) {
+    color: var(--darkcolor);
+}
+
 .profile .phonetic-name > span {
     white-space: nowrap;
 }
