@@ -118,3 +118,10 @@
 .button-inner {
     padding: 0 8px;
 }
+
+.button:hover,
+.button:active {
+    background: #c27617;
+    border-color: #c27617;
+    color: #ffffff;
+}

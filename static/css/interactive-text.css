@@ -7,7 +7,12 @@
     --interactive-gold: #e0af42;
 }
 
-:is(a[href], button:enabled, summary, input:is([type="button"], [type="submit"], [type="reset"]):enabled):not(:where(.top-link)):is(:hover, :active, :focus-visible),
+:is(
+    a[href]:not(:where(.top-link, .profile .buttons > .button)),
+    button:enabled,
+    summary,
+    input:is([type="button"], [type="submit"], [type="reset"]):enabled
+):is(:hover, :active, :focus-visible),
 .paginav a[href]:is(:hover, :active, :focus-visible) .title {
     color: var(--interactive-gold);
 }
@@ -19,10 +24,18 @@
 }
 
 /* Give gold labels a neutral surface, including when a tag has keyboard focus. */
-:is(a.button, .terms-tags a, .post-tags a):is(:hover, :active, :focus-visible) {
+:is(.terms-tags a, .post-tags a):is(:hover, :active, :focus-visible) {
     background-color: var(--theme);
 }
 
-a.button:is(:hover, :active, :focus-visible) {
-    border-color: var(--interactive-gold);
+/* Keep the copy label reachable by keyboard. Touchscreens cannot reveal it by hovering. */
+button.copy-code {
+    display: block;
+}
+
+@media (hover: hover) {
+    :is(pre, .highlight, table):not(:hover) > .copy-code:not(:focus-visible, :active) {
+        opacity: 0;
+        pointer-events: none;
+    }
 }
