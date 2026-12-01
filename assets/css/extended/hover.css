@@ -1,0 +1,41 @@
+.profile-subtitle-paragraph a {
+    text-decoration: underline;
+    text-decoration-color: var(--secondary);
+    text-underline-offset: 0.14em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Leave room inside the horizontally scrollable menu for its first link. */
+    #menu {
+        padding-left: 2px;
+    }
+
+    /* Relative offsets keep long inline links free to wrap across lines. */
+    a[href]:not(:where(.entry-link, .top-link, #searchResults a)),
+    summary,
+    :is(.post-entry, .first-entry, .archive-entry):has(> a[href]) {
+        position: relative;
+        left: 0;
+        top: 0;
+        transition: left 140ms ease-out, top 140ms ease-out,
+                    color 120ms ease, background-color 120ms ease, border-color 150ms ease;
+
+        &:hover {
+            left: -2px;
+            top: -2px;
+        }
+    }
+
+    /* These controls already have absolute or fixed positioning. */
+    button:enabled, .top-link {
+        transition: translate 140ms ease-out;
+
+        &:hover {
+            translate: -2px -2px;
+        }
+    }
+
+    .top-link {
+        transition: translate 140ms ease-out, visibility 0.5s, opacity 0.8s linear;
+    }
+}
