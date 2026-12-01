@@ -28,6 +28,40 @@
     display: block;
 }
 
+.profile .phonetic-name > span {
+    white-space: nowrap;
+}
+
+.profile .phonetic-name > span:first-child {
+    margin-inline-end: 0.2em;
+}
+
+.profile .name-pronunciation:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-start: 2px;
+    padding: 0;
+    vertical-align: -0.26em;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.profile .name-pronunciation:hover,
+.profile .name-pronunciation:focus-visible {
+    color: #c27617;
+}
+
+.profile .name-pronunciation:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+    border-radius: 3px;
+}
+
 .profile .profile-subtitle-paragraph + .profile-subtitle-paragraph {
     margin-top: 0;
 }

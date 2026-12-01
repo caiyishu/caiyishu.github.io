@@ -1,0 +1,8 @@
+Yìshū Cài — Taiwan Mandarin pronunciation
+
+數位發展部，CNS11643中文標準交換碼全字庫網站，https://www.cns11643.gov.tw。
+Source: CNS11643 Open Data, male syllable recordings, https://data.gov.tw/dataset/5961
+Audio adapted from M_yi4.mp3 (ㄧˋ), M_shu.mp3 (ㄕㄨ), and M_cai4.mp3 (ㄘㄞˋ).
+The syllables were trimmed, tempo-adjusted, and joined with a pause before the family name.
+Original audio is released under Open Government Data License, version 1.0.
+License: https://data.gov.tw/license

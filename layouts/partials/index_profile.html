@@ -34,6 +34,19 @@
         {{- end }}
         <h1>{{ .title | default site.Title | markdownify }}</h1>
         <span>{{ .subtitle | markdownify }}</span>
+        <audio id="name-audio" preload="none" src="{{ "audio/yishu-cai.mp3" | relURL }}"></audio>
+        <script>
+            (() => {
+                const button = document.querySelector(".profile .name-pronunciation");
+                if (!button) return;
+                const audio = document.getElementById("name-audio");
+                button.addEventListener("click", () => {
+                    audio.currentTime = 0;
+                    audio.play().catch(() => { audio.controls = true; });
+                });
+                button.hidden = false;
+            })();
+        </script>
         {{- partial "social_icons.html" -}}
 
         {{- with .buttons }}
