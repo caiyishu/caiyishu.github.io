@@ -1,5 +1,7 @@
 ---
 title: "Media"
+aliases:
+  - /essays/
 description: "Media coverage, interviews, blog posts, and essays by or featuring Yishu Cai."
 hideMeta: true
 ---

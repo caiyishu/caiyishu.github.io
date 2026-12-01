@@ -19,7 +19,7 @@ menu:
           url: publications/
           weight: 2
         - name: Media
-          url: essays/
+          url: media/
           weight: 3
         # - name: Projects
         #   url: projects/
@@ -41,7 +41,7 @@ params:
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
     ShowAllPagesInArchive: false
-    MainSections: ["books","courses","papers","data","essays"]
+    MainSections: ["books","courses","papers","data","media"]
     ShowToc: false
     disableScrollToTop: true
     TocOpen: true
@@ -64,7 +64,7 @@ params:
             - name: Papers
               url: publications/
             - name: Media
-              url: essays/
+              url: media/
             # - name: Projects
             #   url: projects/
             # - name: Data
