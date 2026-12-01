@@ -1,9 +1,3 @@
-.profile-subtitle-paragraph a {
-    text-decoration: underline;
-    text-decoration-color: var(--secondary);
-    text-underline-offset: 0.14em;
-}
-
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     /* Leave room inside the horizontally scrollable menu for its first link. */
     #menu {

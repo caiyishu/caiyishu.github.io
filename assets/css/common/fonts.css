@@ -9,6 +9,14 @@
 }
 
 @font-face {
+    font-family: 'Crimson Pro';
+    src: url('/fonts/CrimsonPro-Italic.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'FZXiJinLFW';
     src: url('/fonts/FZXiJinLFW.ttf') format('truetype');
     font-weight: 400;
