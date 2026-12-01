@@ -1,12 +1,30 @@
 ---
-title: "Essays"
-description: "Essays and commentary by Yishu CAI in non-academic media."
+title: "Media"
+description: "Media coverage, interviews, blog posts, and essays by or featuring Yishu Cai."
 hideMeta: true
 ---
 
 <div class="essays-page">
 
-# <p align="center">Essays</p>
+# <p align="center">Media</p>
+
+<p align="center" style="font-size:1.5em;">◈──§──◈</p>
+
+<div lang="en" class="essay-entry">
+
+## <font color=#c27617>Interview on Corporate Philanthropy and Political Risk in Taiwan</font>
+
+> Interviewed by **Pauline Asmar** and **Liying (Crystal) Chen**<br /><font color=#6A7BA2><a href="https://asqblog.com/2026/09/10/csr-as-hedging-against-institutional-transition-risk-corporate-philanthropy-after-the-sunflower-movement-in-taiwan/">The ASQ Blog</a></font> <time class="essay-pub-date" datetime="2026-09-10">Published September 10, 2026</time>
+
+<figure class="essay-figure">
+  <img src="/img/taipei-asq-interview.jpg" alt="AI-generated Taipei panorama with Taipei 101 on the left, a passenger plane approaching Songshan Airport in the center, and the Grand Hotel on the right." title="AI-generated panorama of Taipei">
+</figure>
+
+<p>
+I discuss why firms with ties to the Kuomintang increased their charitable giving after the 2014 Sunflower Movement in Taiwan, which grew out of a dispute over the review of a cross-strait services trade agreement. I describe how historical research and peer review led my coauthors and me to interpret donations to grassroots groups as a way for firms to address public concerns while preserving established political relationships. The interview also considers whether companies would have responded differently had unions or political parties led the protests.
+</p>
+
+</div>
 
 <p align="center" style="font-size:1.5em;">◈──§──◈</p>
 

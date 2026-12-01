@@ -18,7 +18,7 @@ menu:
         - name: Papers
           url: publications/
           weight: 2
-        - name: Essays
+        - name: Media
           url: essays/
           weight: 3
         # - name: Projects
@@ -63,7 +63,7 @@ params:
               url: resume/
             - name: Papers
               url: publications/
-            - name: Essays
+            - name: Media
               url: essays/
             # - name: Projects
             #   url: projects/
