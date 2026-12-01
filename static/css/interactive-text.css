@@ -1,0 +1,28 @@
+/* Shared with archived pages, whose original theme used a different accent. */
+:root {
+    --interactive-gold: #c27617;
+}
+
+.dark {
+    --interactive-gold: #e0af42;
+}
+
+:is(a[href], button:enabled, summary, input:is([type="button"], [type="submit"], [type="reset"]):enabled):not(:where(.top-link)):is(:hover, :active, :focus-visible),
+.paginav a[href]:is(:hover, :active, :focus-visible) .title {
+    color: var(--interactive-gold);
+}
+
+/* These links cover an entire card. Its visible text is outside the anchor. */
+:is(.post-entry, .first-entry, .archive-entry):has(> a[href]:is(:hover, :active, :focus-visible))
+    :is(.entry-header, .entry-header h1, .entry-header h2, .entry-content, .entry-footer, .archive-entry-title, .archive-meta) {
+    color: var(--interactive-gold);
+}
+
+/* Give gold labels a neutral surface, including when a tag has keyboard focus. */
+:is(a.button, .terms-tags a, .post-tags a):is(:hover, :active, :focus-visible) {
+    background-color: var(--theme);
+}
+
+a.button:is(:hover, :active, :focus-visible) {
+    border-color: var(--interactive-gold);
+}
