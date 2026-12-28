@@ -16,7 +16,11 @@
     </h1>
     {{- if not (.Param "hideMeta") }}
     <div class="post-meta">
-      {{- partial "post_meta.html" . -}}
+      {{- $meta := partial "post_meta.html" . -}}
+      {{- if and (eq .Section "research") (not .Date.IsZero) -}}
+        {{- $meta = replace $meta "&nbsp;&middot;&nbsp;" "<br>" 1 | safeHTML -}}
+      {{- end -}}
+      {{- $meta -}}
       {{- partial "translation_list.html" . -}}
       {{- partial "edit_post.html" . -}}
       {{- partial "post_canonical.html" . -}}
@@ -31,9 +35,14 @@
 
   {{- if .Content }}
   <div class="post-content">
+    {{- $content := replace .Content "◈──§──◈" (partialCached "section-divider.html" .) | safeHTML -}}
+    {{- $emailLabel := `<span class="resume-contact-label">Email:</span>` -}}
+    {{- if in $content $emailLabel -}}
+      {{- $content = replace $content $emailLabel (partial "svg.html" (dict "name" "email")) | safeHTML -}}
+    {{- end -}}
     {{- if not (.Param "disableAnchoredHeadings") }}
-    {{- partial "anchored_headings.html" .Content -}}
-    {{- else }}{{ .Content }}{{ end }}
+    {{- partial "anchored_headings.html" $content -}}
+    {{- else }}{{ $content }}{{ end }}
   </div>
   {{- end }}
 
@@ -56,5 +65,59 @@
   {{- partial "comments.html" . }}
   {{- end }}
 </article>
+
+{{- with .Resources.Get "sunflower-preview.png" }}
+<div class="paper-preview" hidden style="background-image: url('{{ .RelPermalink }}')"></div>
+<script>
+    (() => {
+        const link = document.querySelector('.post-content h5 a[href="sunflower.pdf"]');
+        const preview = document.querySelector('.paper-preview');
+        if (!link) return;
+
+        function show() {
+            const box = link.getBoundingClientRect();
+            const gap = 16;
+            const top = document.querySelector('body > .header').offsetHeight + gap;
+            const right = document.documentElement.clientWidth - gap;
+            const bottom = window.innerHeight - gap;
+            const side = right - box.right - gap;
+            const margin = link.closest('.post-content').getBoundingClientRect().right + gap;
+            const above = box.top - top - gap;
+            const below = bottom - box.bottom - gap;
+
+            // Use the outer margin when possible. In narrow windows use the larger vertical gap.
+            const inMargin = right - margin >= 198;
+            const beside = inMargin || (side >= 184 && Math.max(above, below) < 260);
+            const room = beside ? bottom - top : Math.max(above, below);
+            const left = inMargin ? margin : box.right + gap;
+            const ratio = {{ .Width }} / {{ .Height }};
+            const width = Math.floor(Math.min(284, beside ? right - left : right - gap,
+                (room - 4) * ratio + 4));
+            if (width < 80) return;
+            const height = Math.round((width - 4) / ratio) + 4;
+            const x = beside ? left : (right + gap - width) / 2;
+            const y = beside ? Math.max(top, Math.min(bottom - height, box.y + (box.height - height) / 2))
+                : above > below ? box.top - gap - height : box.bottom + gap;
+            preview.style.width = width + 'px';
+            preview.style.height = height + 'px';
+            preview.style.left = Math.round(x) + 'px';
+            preview.style.top = Math.round(y) + 'px';
+            preview.hidden = false;
+        }
+
+        const hide = () => { preview.hidden = true; };
+        link.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse') show();
+        });
+        link.addEventListener('pointerleave', hide);
+        link.addEventListener('focus', () => { if (link.matches(':focus-visible')) show(); });
+        link.addEventListener('blur', hide);
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+        window.addEventListener('scroll', hide, { passive: true });
+        window.addEventListener('resize', hide);
+    })();
+</script>
+{{- end }}
+
 
 {{- end }}{{/* end main */}}

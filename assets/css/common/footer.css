@@ -12,13 +12,19 @@
     background: var(--code-bg);
 }
 
-.footer span {
+.footer > span {
     margin-inline-start: 1px;
     margin-inline-end: 1px;
 }
 
 .footer span:last-child {
     white-space: nowrap;
+}
+
+/* Align the centres of © and 0 in Crimson Pro without moving the text baseline. */
+.footer .copyright-mark {
+    display: inline-block;
+    transform: translateY(0.0542em);
 }
 
 .footer a {

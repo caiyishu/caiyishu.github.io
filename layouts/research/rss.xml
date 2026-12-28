@@ -1,0 +1,4 @@
+{{- $feed := partial "research-feed.xml" . -}}
+{{- /* Preserve subscriptions to the section's previous feed URL. */ -}}
+{{- (resources.FromString "publications/index.xml" (string $feed)).Publish -}}
+{{- $feed | safeHTML -}}

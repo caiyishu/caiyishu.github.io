@@ -125,12 +125,13 @@
         <ul id="menu">
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
-            {{- $page_url:= $currentPage.Permalink | absLangURL }}
+            {{- $page_url := $currentPage.Permalink | absLangURL }}
+            {{- $inResearch := and (eq $currentPage.Section "research") (eq $menu_item_url ("research/" | absLangURL)) }}
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                    <span {{- if or (eq $menu_item_url $page_url) $inResearch }} class="active" {{- end }}>
                         {{- .Pre }}
                         {{- .Name -}}
                         {{ .Post -}}
@@ -149,3 +150,12 @@
         </ul>
     </nav>
 </header>
+<script>
+    (() => {
+        const header = document.querySelector('body > .header');
+        // The logo and menu wrap onto two rows on narrow screens.
+        new ResizeObserver(() => {
+            document.documentElement.style.scrollPaddingTop = header.offsetHeight + 'px';
+        }).observe(header);
+    })();
+</script>

@@ -17,9 +17,10 @@
 
 {{- if .Content }}
 <div class="post-content">
+  {{- $content := replace .Content "◈──§──◈" (partialCached "section-divider.html" .) | safeHTML -}}
   {{- if not (.Param "disableAnchoredHeadings") }}
-  {{- partial "anchored_headings.html" .Content -}}
-  {{- else }}{{ .Content }}{{ end }}
+  {{- partial "anchored_headings.html" $content -}}
+  {{- else }}{{ $content }}{{ end }}
 </div>
 {{- end }}
 
@@ -48,12 +49,18 @@
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
-<article class="{{ $class }}">
+{{- $isResearch := eq $.Section "research" }}
+<article class="{{ $class }}{{ if $isResearch }} research-entry{{ end }}">
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
   <header class="entry-header">
     <h2 class="entry-hint-parent">
-      {{- .Title }}
+      {{- if and $isResearch (in .Title ": ") }}
+        {{- $main := printf "%s: " (index (split .Title ": ") 0) -}}
+        <span>{{ $main }}<span class="entry-subtitle">{{ strings.TrimPrefix $main .Title }}</span></span>
+      {{- else }}
+        {{- .Title }}
+      {{- end }}
       {{- if .Draft }}
       <span class="entry-hint" title="Draft">
         <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" fill="currentColor">

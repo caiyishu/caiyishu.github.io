@@ -16,18 +16,30 @@
     --code-block-bg: #1e274b;
     --code-bg: #F8FAFA;
     --border: #eadbb8;
+    --rule-section: 1px solid var(--border);
+    --rule-row: 1px solid rgba(63, 79, 101, .16);
+    --line-action: var(--tertiary);
     --darkcolor: #c27617;
     --lightcolor: #f1dca0;
     --semibold: 500;
     --homesize: 18px;
     --textsize: 18px;
     --h1size: 25px;
+    --page-title-size: 1.75rem;
+    --section-line-height: 1.35;
+    --meta-size: 16px;
     --entrysize: 15px;
     --headersize: 16px;
     --footersize: 12px;
     --lineheight: 1.5;
     --lineclamp: 8;
     --marginleft: 26px;
+}
+
+@media (max-width: 600px) {
+    :root {
+        --page-title-size: 1.5rem;
+    }
 }
 
 .dark {

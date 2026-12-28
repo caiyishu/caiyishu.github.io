@@ -38,25 +38,45 @@
     margin-bottom: var(--gap);
     padding: var(--gap);
     background: var(--entry);
-    border-radius: var(--radius);
     transition: transform 0.1s, border-color 0.15s ease;
-    border: 2px solid rgba(30, 39, 75, 0.72);
 }
 
-.post-entry:hover,
+/* Shared outer frames for Papers, Teaching and Media. */
+.post-entry,
+.teaching-player,
+.media-entry .media-figure img {
+    --frame-width: 2px;
+    border: var(--frame-width) solid #6a7ba2;
+    border-radius: 6px;
+}
+
 .post-entry:active,
 .post-entry:has(.entry-link:active) {
     border-color: #c27617;
+}
+
+@media (any-hover: hover) {
+    .post-entry:hover,
+    .teaching-player:hover,
+    .media-entry .media-figure img:hover {
+        border-color: var(--darkcolor);
+    }
 }
 
 .tag-entry .entry-cover {
     display: none;
 }
 
+.entry-header h2,
+.post-content .media-entry > h2,
+.resume-table-separator + table font[color],
+.teaching-row > span:not(.teaching-label) {
+    font-size: 20px;
+    line-height: var(--section-line-height);
+}
+
 .entry-header h2 {
     color: var(--darkcolor);
-    font-size: 20px;
-    line-height: var(--lineheight);
 }
 
 .entry-content {
@@ -68,6 +88,26 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 8;
+}
+
+.research-entry .entry-footer,
+.post-single:has(code.language-BibTeX) .post-meta {
+    font-size: var(--meta-size);
+    line-height: var(--lineheight);
+}
+
+.research-entry .entry-content {
+    margin-inline: 0;
+}
+
+.research-entry .entry-header h2 {
+    text-wrap: balance;
+}
+
+@media (min-width: 710px) {
+    .research-entry .entry-subtitle {
+        display: block;
+    }
 }
 
 .entry-footer {

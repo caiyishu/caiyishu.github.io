@@ -1,7 +1,7 @@
 .teaching {
     margin: clamp(1.5rem, 6vh, 4rem) auto 3rem;
     font-size: 1.25rem;
-    line-height: 1.35;
+    line-height: var(--section-line-height);
     text-align: left;
 }
 
@@ -12,12 +12,11 @@
 
 .teaching h1 {
     color: var(--darkcolor);
-    font-size: 2.5rem;
+    font-size: var(--page-title-size);
 }
 
 .teaching h2 {
     margin-top: .75rem;
-    font-size: 1.75rem;
     font-weight: 400;
 }
 
@@ -33,16 +32,23 @@
     margin-top: 2.5rem;
 }
 
+.teaching h2,
+.teaching h3,
+.teaching-label,
+.teaching-row button {
+    font-size: 20px;
+    line-height: var(--section-line-height);
+}
+
 .teaching h3 {
     scroll-margin-top: 12px;
     padding-bottom: .6rem;
     color: var(--darkcolor);
-    font-size: 1.5rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: var(--rule-section);
 }
 
 .teaching-item {
-    border-bottom: 1px solid rgba(63, 79, 101, .16);
+    border-bottom: var(--rule-row);
     scroll-margin-block: 12px;
 }
 
@@ -50,7 +56,11 @@
     display: grid;
     grid-template-columns: 3.5em 1fr auto;
     gap: 1rem;
-    align-items: center;
+    --action-height: 44px;
+    box-sizing: content-box;
+    min-height: var(--action-height);
+    align-content: center;
+    align-items: baseline;
     padding: .5rem 0;
 }
 
@@ -60,12 +70,11 @@
 }
 
 .teaching-row button {
-    min-height: 44px;
+    min-height: var(--action-height);
+    /* Keep the hit area centered on the first line without increasing the row height. */
+    margin-block: min(0px, (1lh - var(--action-height)) / 2);
     min-width: 3em;
     text-align: right;
-    text-decoration: underline;
-    text-decoration-color: var(--tertiary);
-    text-underline-offset: 5px;
 }
 
 .teaching-row button[aria-expanded="true"] {
@@ -74,17 +83,17 @@
 
 /* Leave room for the deck's own controls below its 16:9 stage. */
 .teaching-player {
-    box-sizing: content-box;
-    width: min(100vw - 2 * var(--gap), 1024px, 130vh);
+    box-sizing: border-box;
+    width: 100%;
     position: relative;
-    left: 50%;
-    transform: translateX(-50%);
     margin: 0 0 1rem;
     container-type: inline-size;
     background: white;
-    border: 1pt solid #c8cfd8;
-    border-radius: 3pt;
     overflow: hidden;
+}
+
+.teaching-item:not(:last-child) > .teaching-player {
+    margin-bottom: 1.5rem;
 }
 
 .teaching-player:has(> iframe:fullscreen) {
@@ -108,17 +117,29 @@
     background: var(--theme);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    /* Reveal the frame from the top without scaling its contents. */
+    .teaching-player:not([hidden]) {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+        animation: teaching-open 220ms ease-out;
+    }
+
+    .teaching-player iframe {
+        min-height: 0;
+    }
+
+    @keyframes teaching-open {
+        from {
+            grid-template-rows: minmax(0, 0fr);
+            margin-bottom: 0;
+        }
+    }
+}
+
 @media (max-width: 600px) {
     .teaching {
         font-size: 1.125rem;
-    }
-
-    .teaching h1 {
-        font-size: 2.125rem;
-    }
-
-    .teaching h2 {
-        font-size: 1.5rem;
     }
 
     .teaching header + section {

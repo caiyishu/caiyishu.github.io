@@ -9,6 +9,22 @@
 }
 
 @font-face {
+    font-family: 'Crimson Pro';
+    src: url('/fonts/CrimsonPro-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Crimson Pro';
+    src: url('/fonts/CrimsonPro-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'FZXiJinLFW';
     src: url('/fonts/FZXiJinLFW.ttf') format('truetype');
     font-weight: 400;
@@ -18,10 +34,20 @@
 
 @font-face {
     font-family: 'GenWanMin2-M';
-    src: url('/fonts/GenWanMin2-M-essays.woff2') format('woff2');
+    src: url('/fonts/GenWanMin2-M-media.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
+}
+
+/* Scale only the Media Han glyphs, keeping Crimson Pro and the line boxes unchanged. */
+@font-face {
+    font-family: 'GenWanMin2-M Media';
+    src: url('/fonts/GenWanMin2-M-media.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    size-adjust: 85%;
 }
 
 @font-face {
@@ -41,45 +67,56 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     font-family: 'Crimson Pro', serif;
 }
 
 .han-name {
-    font-family: 'FZXiJinLFW Subset', 'FZXiJinLFW', 'Crimson Pro', serif;
+    font-family: 'FZXiJinLFW Subset', 'Crimson Pro', serif;
 }
 
 .zh-hant-text {
     font-family: 'GenWanMin2-M', 'Crimson Pro', 'Microsoft JhengHei', 'PingFang TC', 'Noto Serif CJK TC', serif;
 }
 
-.essay-entry,
-.essay-entry * {
-    font-family: 'GenWanMin2-M', 'Crimson Pro', 'Microsoft JhengHei', 'PingFang TC', 'Noto Serif CJK TC', serif !important;
+.media-entry[lang="zh-Hant"] {
+    --media-han-font: 'GenWanMin2-M Media';
 }
 
-.essay-entry .essay-author-name {
-    font-family: 'FZXiJinLFW Subset', 'FZXiJinLFW', 'Crimson Pro', serif !important;
+.media-entry,
+.media-entry * {
+    font-family: var(--media-han-font, 'GenWanMin2-M'), 'Crimson Pro', 'Microsoft JhengHei', 'PingFang TC', 'Noto Serif CJK TC', serif !important;
 }
 
-.post-content .essay-entry blockquote {
+.media-entry .media-author-name {
+    font-family: 'FZXiJinLFW Subset', 'Crimson Pro', serif !important;
+}
+
+.post-content .media-entry blockquote {
+    font-size: var(--meta-size);
     border-inline-start: 6px solid #6a7ba2;
 }
 
-.essay-entry .essay-pub-date {
+.media-entry .media-pub-date {
     font-family: 'Crimson Pro', serif !important;
 }
 
-.post-content .essay-entry .essay-figure {
+.post-content .media-entry .media-figure {
     margin: 1rem 0 1.15rem;
 }
 
-.post-content .essay-entry .essay-figure img {
+.post-content .media-entry .media-figure img {
     display: block;
     width: 100%;
     max-width: 100%;
-    border: 2px solid #6a7ba2;
-    border-radius: 10px;
     background: #f8fbff;
     box-sizing: border-box;
 }

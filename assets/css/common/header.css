@@ -1,3 +1,11 @@
+@media screen {
+    body > .header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+}
+
 .nav {
     display: flex;
     flex-wrap: wrap;
@@ -58,16 +66,22 @@ body:not(.dark) #sun {
 }
 
 #menu li + li {
-    margin-inline-start: var(--gap);
+    margin-inline-start: calc(var(--gap) - 10px);
 }
 
 #menu a {
+    padding-inline: 5px;
     font-size: var(--headersize);
     font-weight: 400;
 }
 
+#menu a:focus-visible {
+    outline-offset: -2px;
+}
+
 #menu .active {
-    border-bottom: 2px solid var(--darkcolor);
+    text-decoration: underline 2px var(--darkcolor);
+    text-underline-offset: 4px;
 }
 
 .lang-switch li,

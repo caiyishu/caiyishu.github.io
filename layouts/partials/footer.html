@@ -1,6 +1,9 @@
 {{- if not (.Param "hideFooter") }}
 <footer class="footer">
-    <span>&copy; 2026 <a href="{{ "" | absLangURL }}">Yishu Cai</a>. Built with <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; Adapted from <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>.</span>
+    {{- if and .IsHome site.Params.profileMode.enabled }}
+        {{- partial "social_icons.html" site.Params.profileMode }}
+    {{- end }}
+    <span><span class="copyright-mark">&copy;</span> 2026 <a href="{{ "" | absLangURL }}">Cai, Yishu</a></span>
     {{- if false }}
     {{- if not site.Params.footer.hideCopyright }}
         {{- if site.Copyright }}
@@ -103,32 +106,48 @@
 
         const copybutton = document.createElement('button');
         copybutton.classList.add('copy-code');
-        copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
+        const label = '{{- i18n "code_copy" | default "copy" }}';
+        let resetTimer;
+        let copying = false;
 
-        function copyingDone() {
-            copybutton.innerHTML = '{{- i18n "code_copied" | default "copied!" }}';
-            setTimeout(() => {
-                copybutton.innerHTML = '{{- i18n "code_copy" | default "copy" }}';
-            }, 2000);
+        function resetCopy() {
+            clearTimeout(resetTimer);
+            copybutton.textContent = label;
+            delete copybutton.dataset.manual;
         }
 
-        copybutton.addEventListener('click', (cb) => {
-            if ('clipboard' in navigator) {
-                navigator.clipboard.writeText(codeblock.textContent);
-                copyingDone();
-                return;
-            }
-
+        function selectCode() {
             const range = document.createRange();
             range.selectNodeContents(codeblock);
             const selection = window.getSelection();
             selection.removeAllRanges();
             selection.addRange(range);
+            return selection;
+        }
+
+        resetCopy();
+        copybutton.addEventListener('blur', resetCopy);
+        copybutton.addEventListener('click', async () => {
+            if (copying) return;
+            copying = true;
+            resetCopy();
             try {
-                document.execCommand('copy');
-                copyingDone();
-            } catch (e) { };
-            selection.removeRange(range);
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(codeblock.textContent);
+                } else {
+                    const selection = selectCode();
+                    if (!document.execCommand('copy')) throw new Error('Copy failed');
+                    selection.removeAllRanges();
+                }
+                copybutton.textContent = '{{- i18n "code_copied" | default "copied!" }}';
+                resetTimer = setTimeout(resetCopy, 2000);
+            } catch {
+                copybutton.dataset.manual = '';
+                copybutton.textContent = 'Use Ctrl+C / ⌘C';
+                selectCode();
+            } finally {
+                copying = false;
+            }
         });
 
         if (container.classList.contains("highlight")) {

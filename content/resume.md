@@ -19,7 +19,7 @@
 | **Programming Tool**                                         |                                    Python; Stata; R; C++; VB |
 | **<br /><font color=#c27617 size=5>Community Service</font>** |                                                              |
 | **Ad Hoc Reviewer**                                          | *American Sociological Review*<br />*Academy of Management Journal*<br />*Journal of International Marketing*<br />*Management and Organization Review*<br />*Organization Science* |
-| **<br /><font color=#c27617 size=5>Academic Awards</font>**  |                                                              |
+| **<br /><font color=#c27617 size=5 class="resume-awards">Academic Awards</font>**  |                                                              |
 | **CUHK Postgraduate Research Output Award**                  |                                                         CUHK |
 | **Best Paper Designation**                                   |                                                          AOM |
 | **Li Po Chun Charitable Trust Fund Scholarship**             |                                                         CUHK |

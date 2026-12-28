@@ -1,11 +1,10 @@
-.buttons,
 .main .profile {
     display: flex;
     justify-content: center;
 }
 .main .profile {
     align-items: center;
-    min-height: calc(100vh - var(--footer-height) - (var(--gap) * 2));
+    min-height: calc(100vh - var(--footer-height) - (var(--gap) * 2) - 56px);
     font-size: var(--homesize);
     line-height: var(--lineheight);
     padding: var(--gap);
@@ -21,7 +20,7 @@
 
 .profile .profile_inner h1 {
     color: var(--darkcolor);
-    font-size: 2.5rem;
+    font-size: 2.125rem;
 }
 
 .profile .profile-subtitle-paragraph {
@@ -36,34 +35,8 @@
     margin-inline-end: 0.2em;
 }
 
-.profile .name-pronunciation:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    margin-inline-start: 2px;
-    padding: 0;
-    vertical-align: -0.26em;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-}
-
-.profile .name-pronunciation:hover,
-.profile .name-pronunciation:focus-visible {
-    color: #c27617;
-}
-
-.profile .name-pronunciation:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 1px;
-    border-radius: 3px;
-}
-
 .profile .profile-subtitle-paragraph + .profile-subtitle-paragraph {
-    margin-top: 0;
+    margin-top: .55em;
 }
 
 .profile .profile-image-link {
@@ -89,39 +62,94 @@
     border-color: #c27617;
 }
 
-.profile .social-icons {
+/* Keep the visible icon span in proportion to the portrait. */
+.footer .social-icons {
+    --icon-size: 24px;
+    --icon-step: 47px;
+    --crest-size: 26px;
     display: flex;
     justify-content: center;
-    gap: 18px;
+    align-items: center;
+    margin: 0 auto 6px;
 }
 
-.profile .social-icons a {
-    padding: 10px 0;
-}
-
-.buttons {
-    flex-wrap: wrap;
-    gap: 12px 18px;
-}
-
-.button {
-    background: rgba(63, 79, 101, 0.12);
-    border-radius: var(--radius);
-    margin: 6px 0;
-    padding: 6px;
-    border: 2.08px solid rgba(30, 39, 75, 0.72);
-    border-radius: 6px;
+.footer .social-icons a {
+    flex: 0 0 var(--icon-step);
+    height: 44px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
     color: var(--primary);
-    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
-.button-inner {
-    padding: 0 8px;
+.footer .social-icons a:hover {
+    color: var(--darkcolor);
+    border-bottom: 0;
 }
 
-.button:hover,
-.button:active {
-    background: #c27617;
-    border-color: #c27617;
-    color: #ffffff;
+.footer .social-icons a svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.footer .social-icons a[title="Affiliation"]::before,
+.footer .social-icons a[title="Affiliation"]::after {
+    width: var(--crest-size);
+    height: var(--crest-size);
+}
+
+.footer .social-icons a[title="Affiliation"]::after {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@media (max-width: 768px) {
+    .footer .social-icons {
+        --icon-size: 20px;
+        --icon-step: 40px;
+        --crest-size: 22px;
+    }
+}
+
+.profile .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(444px, 100%);
+    margin: 12px 0 5px;
+    min-height: 48px;
+    border-block: 1px solid #9aa9bf;
+    white-space: nowrap;
+}
+
+@media (max-width: 500px) {
+    .profile .buttons {
+        width: min(444px, 100% + 2 * var(--gap));
+        font-size: clamp(var(--headersize), 5vw, var(--homesize));
+        line-height: calc(var(--homesize) * var(--lineheight));
+    }
+}
+
+.profile .button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    color: var(--primary);
+}
+
+.profile .button + .button::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 1em;
+    background: #a9b6c9;
+}
+
+.profile .button:is(:hover, :active, :focus-visible) {
+    text-decoration: underline 2px var(--darkcolor);
+    text-underline-offset: 5px;
 }
