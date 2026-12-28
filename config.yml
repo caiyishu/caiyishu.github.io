@@ -18,9 +18,12 @@ menu:
         - name: Papers
           url: publications/
           weight: 2
+        - name: Teaching
+          url: teaching/
+          weight: 3
         - name: Media
           url: media/
-          weight: 3
+          weight: 4
         # - name: Projects
         #   url: projects/
         #   weight: 3
@@ -63,6 +66,8 @@ params:
               url: resume/
             - name: Papers
               url: publications/
+            - name: Teaching
+              url: teaching/
             - name: Media
               url: media/
             # - name: Projects

@@ -1,0 +1,133 @@
+.teaching {
+    margin: clamp(1.5rem, 6vh, 4rem) auto 3rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.teaching header {
+    text-align: center;
+    text-wrap: balance;
+}
+
+.teaching h1 {
+    color: var(--darkcolor);
+    font-size: 2.5rem;
+}
+
+.teaching h2 {
+    margin-top: .75rem;
+    font-size: 1.75rem;
+    font-weight: 400;
+}
+
+.teaching-divider {
+    margin-block: var(--content-gap);
+    text-align: center;
+    color: var(--content);
+    font-size: calc(1.5 * var(--textsize));
+    line-height: var(--lineheight);
+}
+
+.teaching header + section {
+    margin-top: 2.5rem;
+}
+
+.teaching h3 {
+    scroll-margin-top: 12px;
+    padding-bottom: .6rem;
+    color: var(--darkcolor);
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.teaching-item {
+    border-bottom: 1px solid rgba(63, 79, 101, .16);
+    scroll-margin-block: 12px;
+}
+
+.teaching-row {
+    display: grid;
+    grid-template-columns: 3.5em 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: .5rem 0;
+}
+
+.teaching-label {
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.teaching-row button {
+    min-height: 44px;
+    min-width: 3em;
+    text-align: right;
+    text-decoration: underline;
+    text-decoration-color: var(--tertiary);
+    text-underline-offset: 5px;
+}
+
+.teaching-row button[aria-expanded="true"] {
+    color: var(--darkcolor);
+}
+
+/* Leave room for the deck's own controls below its 16:9 stage. */
+.teaching-player {
+    box-sizing: content-box;
+    width: min(100vw - 2 * var(--gap), 1024px, 130vh);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0 0 1rem;
+    container-type: inline-size;
+    background: white;
+    border: 1pt solid #c8cfd8;
+    border-radius: 3pt;
+    overflow: hidden;
+}
+
+.teaching-player:has(> iframe:fullscreen) {
+    border: none;
+    border-radius: 0;
+}
+
+.teaching-player iframe {
+    display: block;
+    width: 100%;
+    height: calc(56.25cqw + var(--controls-height, 50px));
+    border: none;
+}
+
+.teaching-player p {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--secondary);
+    background: var(--theme);
+}
+
+@media (max-width: 600px) {
+    .teaching {
+        font-size: 1.125rem;
+    }
+
+    .teaching h1 {
+        font-size: 2.125rem;
+    }
+
+    .teaching h2 {
+        font-size: 1.5rem;
+    }
+
+    .teaching header + section {
+        margin-top: 1.75rem;
+    }
+
+    .teaching-row {
+        grid-template-columns: 2.75em 1fr auto;
+        gap: .6rem;
+        padding: .75rem 0;
+    }
+}

@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $style := resources.Get "css/teaching.css" | minify | fingerprint }}
+{{ $script := resources.Get "js/teaching.js" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<article class="teaching">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="teaching-divider">◈──§──◈</p>
+    <h2>{{ .Params.course }}</h2>
+  </header>
+  {{ range .Params.groups }}
+  <section>
+    <h3>{{ .heading }}</h3>
+    {{ range .decks }}
+    <div class="teaching-item">
+      <div class="teaching-row">
+        <span class="teaching-label">{{ .label }}</span>
+        <span>{{ .topic | markdownify }}</span>
+        <button type="button" aria-expanded="false" aria-controls="{{ .slug }}"
+                data-src="{{ printf "%s/%s/" $.Params.folder .slug | relURL }}">Slides</button>
+      </div>
+      <div id="{{ .slug }}" class="teaching-player" hidden></div>
+    </div>
+    {{ end }}
+  </section>
+  <p class="teaching-divider">◈──§──◈</p>
+  {{ end }}
+</article>
+<script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
