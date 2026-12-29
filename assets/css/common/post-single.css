@@ -14,6 +14,11 @@
 }
 
 .post-single:has(code.language-BibTeX) .post-title,
+.resume-table-separator + table td:first-child > strong:not(:has(font[color])) {
+    font-weight: var(--semibold);
+}
+
+.post-single:has(code.language-BibTeX) .post-title,
 .post-content .media-page > h1 {
     font-size: var(--page-title-size);
 }

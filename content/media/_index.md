@@ -34,7 +34,7 @@ I discuss why firms with ties to the Kuomintang increased their charitable givin
 
 ## <font color=#c27617>中資出海由基層突圍，跳出廟堂入江湖</font><br />
 
-> **<span class="media-author-name">蔡益書</span>**，顏示硼，楊海濱<br /><font color=#6A7BA2><a href="https://www.hkej.com/dailynews/commentary/article/4175845/%25E4%25B8%25AD%25E8%25B3%2587%25E5%2587%25BA%25E6%25B5%25B7%25E7%2594%25B1%25E5%259F%25BA%25E5%25B1%25A4%25E7%25AA%2581%25E5%259C%258D-%25E8%25B7%25B3%25E5%2587%25BA%25E5%25BB%259F%25E5%25A0%2582%25E5%2585%25A5%25E6%25B1%259F%25E6%25B9%2596">信報</a></font> <span class="media-pub-date">Published August 27, 2025</span>
+> <span class="media-author-name">蔡益書</span>，顏示硼，楊海濱<br /><font color=#6A7BA2><a href="https://www.hkej.com/dailynews/commentary/article/4175845/%25E4%25B8%25AD%25E8%25B3%2587%25E5%2587%25BA%25E6%25B5%25B7%25E7%2594%25B1%25E5%259F%25BA%25E5%25B1%25A4%25E7%25AA%2581%25E5%259C%258D-%25E8%25B7%25B3%25E5%2587%25BA%25E5%25BB%259F%25E5%25A0%2582%25E5%2585%25A5%25E6%25B1%259F%25E6%25B9%2596">信報</a></font> <span class="media-pub-date">Published August 27, 2025</span>
 
 <figure class="media-figure">
   <img src="/img/hkej-shanghai-cape-town.jpg" alt="AI-generated panorama joining Shanghai’s Oriental Pearl Tower and Lujiazui skyline on the left with Cape Town’s Table Mountain and fishing harbor on the right." title="AI-generated panorama of Shanghai and Cape Town">
