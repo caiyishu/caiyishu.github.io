@@ -14,11 +14,6 @@
 }
 
 .post-single:has(code.language-BibTeX) .post-title,
-.resume-table-separator + table td:first-child > strong:not(:has(font[color])) {
-    font-weight: var(--semibold);
-}
-
-.post-single:has(code.language-BibTeX) .post-title,
 .post-content .media-page > h1 {
     font-size: var(--page-title-size);
 }
@@ -159,7 +154,7 @@
 
 .post-content dt {
     width: 25%;
-    font-weight: 700;
+    font-weight: var(--semibold);
 }
 
 .post-content dd {
@@ -336,7 +331,7 @@
 .post-content figure > figcaption {
     color: var(--primary);
     font-size: 16px;
-    font-weight: bold;
+    font-weight: var(--semibold);
     margin: 8px 0 16px;
 }
 
@@ -464,7 +459,7 @@ h6:hover .anchor {
     display: inline-flex;
     color: var(--darkcolor);
     margin-inline-start: 10px;
-    font-weight: 700;
+    font-weight: var(--semibold);
     user-select: none;
     box-shadow: 0 0px 0 var(--darkcolor);
 }
@@ -539,7 +534,7 @@ a[href^="#fn:"]:hover, a[href^="#fnref:"]:hover {
 .post-content .resume-contact-name {
     font-size: var(--page-title-size);
     line-height: 1.2;
-    font-weight: 700;
+    font-weight: var(--semibold);
     letter-spacing: 0;
 }
 

@@ -2,6 +2,10 @@ html {
     overscroll-behavior-y: none;
 }
 
+:where(h1, h2, h3, h4, h5, h6, strong, b) {
+    font-weight: var(--semibold);
+}
+
 .main {
     position: relative;
     min-height: calc(100vh - var(--header-height) - var(--footer-height));
