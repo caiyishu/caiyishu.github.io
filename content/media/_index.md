@@ -16,7 +16,7 @@ hideMeta: true
 
 ## <font color=#c27617>Interview on Corporate Philanthropy and Political Risk in Taiwan</font>
 
-> Interviewed by **Pauline Asmar** and **Liying (Crystal) Chen**<br /><font color=#6A7BA2><a href="https://asqblog.com/2026/09/10/csr-as-hedging-against-institutional-transition-risk-corporate-philanthropy-after-the-sunflower-movement-in-taiwan/">The ASQ Blog</a></font> <time class="media-pub-date" datetime="2026-09-10">Published September 10, 2026</time>
+> Interviewed by Pauline Asmar and Liying (Crystal) Chen<br /><font color=#6A7BA2><a href="https://asqblog.com/2026/09/10/csr-as-hedging-against-institutional-transition-risk-corporate-philanthropy-after-the-sunflower-movement-in-taiwan/">The ASQ Blog</a></font> <time class="media-pub-date" datetime="2026-09-10">Published September 10, 2026</time>
 
 <figure class="media-figure">
   <img src="/img/taipei-asq-interview.jpg" alt="AI-generated Taipei panorama with Taipei 101 on the left, a passenger plane approaching Songshan Airport in the center, and the Grand Hotel on the right." title="AI-generated panorama of Taipei">
